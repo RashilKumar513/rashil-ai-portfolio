@@ -54,7 +54,7 @@ class TerminalWidget {
   <span class="term-cmd">help</span>        - Displays list of commands
   <span class="term-cmd">about</span>       - Developer overview & engineering mindset
   <span class="term-cmd">skills</span>      - AI & MERN tech stack
-  <span class="term-cmd">internships</span> - 17 Verified Internship breakdown
+  <span class="term-cmd">internships</span> - 18 Verified Experiences (16 Internships + 2 Jobs) breakdown
   <span class="term-cmd">services</span>    - 100% Best Quality Certificate Services
   <span class="term-cmd">verify</span>      - Verifies HASH#PEC-2026-DA00 credential
   <span class="term-cmd">projects</span>    - Highlighted portfolio projects
@@ -65,7 +65,7 @@ class TerminalWidget {
 
             case "about":
                 response = `<span class="term-highlight">RASHIL KUMAR SURESH KUMAR</span> - AI & MERN Full-Stack Engineer
-Panimalar Engineering College (3rd Year B.Tech AI & DS) | 17 Verified Internships | 100% Verified Attendance | 7.7 CGPA`;
+Panimalar Engineering College (3rd Year B.Tech AI & DS) | 18 Verified Roles (16 Internships + 2 Jobs) | 100% Verified Attendance | 7.7 CGPA`;
                 break;
 
             case "skills":
@@ -76,12 +76,15 @@ Panimalar Engineering College (3rd Year B.Tech AI & DS) | 17 Verified Internship
                 break;
 
             case "internships":
-                response = `<span class="term-info">17 Verified Internships (Recent to Old):</span>
-  1. Head of Events & Experiences @ MentorCampus Foundation (Oct 2026 – Present)
-  2. Emerging Tech & Agentic AI Intern @ Edunet / IBM SkillsBuild (Oct 2026 – Nov 2026)
-  3. Pega Systems Architecture Intern @ SmartBridge (Aug 2026 – Sep 2026)
-  4. Operation Team Lead @ AURONEX Community (Jul 2026 – Aug 2026)
-  ... and 13 more verified records on Planet CHRONETHIS!`;
+            case "jobs":
+                response = `<span class="term-info">18 Verified Experiences (2 Jobs + 16 Internships):</span>
+  [JOBS]
+  1. Head of Events & Experiences @ MentorCampus Foundation (28 Oct 2026 – Present)
+  2. Online Community Manager @ Hypedin, Delhi (04 Dec 2025 – 04 Jun 2026)
+  [INTERNSHIPS]
+  1. Emerging Tech & Agentic AI Intern @ Edunet / IBM Cloud (16 Oct 2026 – 16 Nov 2026)
+  2. Pega Systems Architecture Intern @ SmartBridge (03 Aug 2026 – 03 Sep 2026)
+  ... and 14 more verified internships on Planet CHRONETHIS!`;
                 break;
 
             case "services":

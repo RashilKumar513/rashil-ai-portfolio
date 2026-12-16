@@ -162,8 +162,9 @@ class VoiceNavEngine {
         let feedback = "";
         let targetSection = null;
 
-        if (cmd.includes("internship") || cmd.includes("experience") || cmd.includes("vault") || cmd.includes("journey")) {
-            feedback = "Navigating to Planet CHRONETHIS - 17 Verified Internships";
+        if (cmd.includes("internship") || cmd.includes("job") || cmd.includes("experience") || cmd.includes("vault") || cmd.includes("journey")) {
+            const totalCount = typeof internshipsData !== "undefined" ? internshipsData.length : 18;
+            feedback = `Navigating to Planet CHRONETHIS - ${totalCount} Verified Internships and Jobs`;
             targetSection = "journey";
         } else if (cmd.includes("project") || cmd.includes("work") || cmd.includes("code") || cmd.includes("creation")) {
             feedback = "Navigating to Planet ARCANEX - 10 Production Projects";

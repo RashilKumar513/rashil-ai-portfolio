@@ -43,7 +43,7 @@ class ResumeGeneratorEngine {
                 <!-- ROLE FOCUS TABS -->
                 <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.75rem;">
                     <button class="filter-tab-btn active" id="res-tab-all" onclick="resumeGenerator.filter('all')">
-                        ⭐ Full Master Resume (${typeof internshipsData !== 'undefined' ? internshipsData.length : 17} Verified Internships)
+                        ⭐ Full Master Resume (${typeof internshipsData !== 'undefined' ? internshipsData.length : 18} Verified: 16 Internships + 2 Jobs)
                     </button>
                     <button class="filter-tab-btn" id="res-tab-ai" onclick="resumeGenerator.filter('ai')">
                         🤖 AI, ML & RAG Vector Focus
@@ -120,7 +120,7 @@ class ResumeGeneratorEngine {
         let filteredItems = internshipsData;
         let filteredProjects = typeof projectsData !== "undefined" ? projectsData : [];
         let roleTitle = "AI & MERN Full-Stack Engineer";
-        let summaryText = "High-yield, disciplined 3rd-Year B.Tech Artificial Intelligence & Data Science candidate combining technical engineering mastery with operational leadership. Proven track record across 17 verified internships, achieving 100% verified attendance and a 7.7 CGPA.";
+        let summaryText = "High-yield, disciplined 3rd-Year B.Tech Artificial Intelligence & Data Science candidate combining technical engineering mastery with operational leadership. Proven track record across 18 verified experiences (16 internships & 2 leadership jobs), achieving 100% verified attendance and a 7.7 CGPA.";
         
         let skillsGridHTML = "";
 
@@ -256,7 +256,7 @@ class ResumeGeneratorEngine {
                     </div>
 
                     <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(56, 189, 248, 0.35); padding: 0.6rem 1.1rem; border-radius: 12px; font-size: 0.78rem; text-align: right; font-weight: 700; color: #E2E8F0; flex-shrink: 0;">
-                        <div>⭐ <strong style="color: #38BDF8;">${typeof internshipsData !== 'undefined' ? internshipsData.length : 17} Verified Internships</strong></div>
+                        <div>⭐ <strong style="color: #38BDF8;">${typeof internshipsData !== 'undefined' ? internshipsData.length : 18} Verified Roles (16 Internships + 2 Jobs)</strong></div>
                         <div>🚀 <strong style="color: #A855F7;">${typeof projectsData !== 'undefined' ? projectsData.length : 10}+ Production Projects</strong></div>
                         <div>🏅 <strong style="color: #34D399;">100% Verified Attendance (7.7 CGPA)</strong></div>
                     </div>
@@ -295,19 +295,33 @@ class ResumeGeneratorEngine {
                 <h3 style="font-family: 'Orbitron', sans-serif; font-size: 0.95rem; font-weight: 800; color: #38BDF8; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.4rem; margin-bottom: 0.95rem; letter-spacing: 0.05em;">
                     RELEVANT VERIFIED WORK EXPERIENCE (${filteredItems.length} RELEVANT ROLES)
                 </h3>
-                ${filteredItems.map(item => `
-                    <div style="background: rgba(15, 23, 42, 0.6); padding: 1rem 1.25rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.06); margin-bottom: 1rem;">
-                        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; font-weight: 800; color: #FFFFFF; font-size: 0.92rem;">
-                            <span>${item.title} <span style="color: #38BDF8;">@ ${item.organization}</span></span>
-                            <span style="color: #94A3B8; font-size: 0.8rem; font-weight: 600;">${item.period} | ${item.location}</span>
+                ${(() => {
+                    const renderCard = (item) => `
+                        <div style="background: rgba(15, 23, 42, 0.6); padding: 1rem 1.25rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.06); margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; font-weight: 800; color: #FFFFFF; font-size: 0.92rem;">
+                                <span>${item.title} <span style="color: #38BDF8;">@ ${item.organization}</span></span>
+                                <span style="color: #94A3B8; font-size: 0.8rem; font-weight: 600;">${item.period} | ${item.location}</span>
+                            </div>
+                            <p style="font-size: 0.85rem; color: #CBD5E1; margin: 0.4rem 0; line-height: 1.55;">${item.description}</p>
+                            <div style="font-size: 0.78rem; color: #60A5FA; font-weight: 700; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem;">
+                                <span>Skills: ${item.skills.join(" • ")}</span>
+                                <span style="color: #34D399;">Verification Hash: ${item.hash} (${item.status})</span>
+                            </div>
                         </div>
-                        <p style="font-size: 0.85rem; color: #CBD5E1; margin: 0.4rem 0; line-height: 1.55;">${item.description}</p>
-                        <div style="font-size: 0.78rem; color: #60A5FA; font-weight: 700; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem;">
-                            <span>Skills: ${item.skills.join(" • ")}</span>
-                            <span style="color: #34D399;">Verification Hash: ${item.hash} (${item.status})</span>
-                        </div>
-                    </div>
-                `).join("")}
+                    `;
+                    const jobsList = filteredItems.filter(i => i.experienceType === "job");
+                    const internsList = filteredItems.filter(i => i.experienceType !== "job");
+                    let html = "";
+                    if (jobsList.length) {
+                        html += `<div style="font-family: 'Orbitron', sans-serif; font-size: 0.8rem; font-weight: 800; color: #10B981; margin: 0.4rem 0 0.7rem;">💼 VERIFIED JOBS & LEADERSHIP ROLES (${jobsList.length})</div>`;
+                        html += jobsList.map(renderCard).join("");
+                    }
+                    if (internsList.length) {
+                        html += `<div style="font-family: 'Orbitron', sans-serif; font-size: 0.8rem; font-weight: 800; color: #EC4899; margin: 0.9rem 0 0.7rem;">🎓 VERIFIED INTERNSHIPS (${internsList.length})</div>`;
+                        html += internsList.map(renderCard).join("");
+                    }
+                    return html;
+                })()}
             </div>
 
             <!-- FEATURED PRODUCTION PROJECTS -->

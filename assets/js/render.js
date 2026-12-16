@@ -27,7 +27,7 @@ function renderHero() {
                 </div>
 
                 <p class="pec-tagline">
-                    FULL STACK & ARTIFICIAL INTELLIGENCE ENGINEER | 17 VERIFIED INTERNSHIPS
+                    FULL STACK & ARTIFICIAL INTELLIGENCE ENGINEER | 18 VERIFIED ROLES (16 INTERNSHIPS · 2 JOBS)
                 </p>
 
                 <!-- PEC Hacks Pill Action Buttons -->
@@ -58,8 +58,8 @@ function renderHero() {
                 <!-- PEC Hacks Countdown / Stat Cards Grid -->
                 <div class="pec-stats-row">
                     <div class="pec-stat-card hover-lift" data-spotlight>
-                        <span class="pec-stat-num" data-counter="17">17</span>
-                        <span class="pec-stat-lbl">VERIFIED INTERNSHIPS</span>
+                        <span class="pec-stat-num" data-counter="${typeof internshipsData !== 'undefined' ? internshipsData.length : 18}">${typeof internshipsData !== 'undefined' ? internshipsData.length : 18}</span>
+                        <span class="pec-stat-lbl">INTERNSHIPS & JOBS (16+2)</span>
                     </div>
                     <div class="pec-stat-card hover-lift" data-spotlight>
                         <span class="pec-stat-num" data-counter="10+">10+</span>
@@ -113,7 +113,7 @@ function renderAbout() {
                     </div>
                     
                     <div class="portrait-badge-bottom">
-                        <i data-lucide="award"></i> 17 Internships
+                        <i data-lucide="award"></i> 18 Roles (16+2)
                     </div>
                 </div>
 
@@ -235,7 +235,7 @@ function renderAbout() {
                             <tr>
                                 <td class="dim-cell"><strong>Practical Work Experience</strong></td>
                                 <td class="diff-standard">0 – 1 basic academic internships</td>
-                                <td class="diff-target"><strong>17 Verified Internships</strong> (10 Tech/AI + 7 Leadership/Ops)</td>
+                                <td class="diff-target"><strong>18 Verified Experiences</strong> (16 Internships + 2 Jobs | 10 Tech/AI + 8 Leadership/Ops)</td>
                             </tr>
                             <tr>
                                 <td class="dim-cell"><strong>Discipline & Punctuality</strong></td>
@@ -578,56 +578,22 @@ let activeJourneyCategory = "All";
 let activeInternshipFilter = "all";
 
 /**
- * Render Journey & 12 Verified Internship Certificate Vault Section
+ * Render Timeline Items Helper
  */
-function renderJourney() {
-    const journeyContainer = getElement("journey-container");
-    if (!journeyContainer || typeof internshipsData === "undefined") return;
-
-    const items = activeInternshipFilter === "all"
-        ? internshipsData
-        : activeInternshipFilter === "technical"
-            ? internshipsData.filter(i => i.category === "technical")
-            : internshipsData.filter(i => i.category === "leadership");
-
-    journeyContainer.innerHTML = `
-        <div class="pec-section-header planet-section-arrive">
-            <div class="planet-header-row">
-                <div class="planet-sphere" style="--planet-color: #EC4899; --planet-secondary: #831843; --planet-glow: rgba(236, 72, 153, 0.4)">
-                    <div class="planet-sphere-inner"></div>
-                    <div class="planet-ring-orbit"></div>
-                </div>
-                <div class="planet-title-group">
-                    <h2 class="pec-section-title planet-name" style="--planet-color: #EC4899">CHRONETHIS</h2>
-                    <span class="planet-section-label">JOURNEY · THE VERIFIED CREDENTIAL VAULT</span>
-                </div>
-            </div>
-            <span class="pec-subtitle planet-tagline">17 VERIFIED INTERNSHIPS WITH CRYPTOGRAPHIC HASH & VERIFIED RECORDS</span>
-            
-            <!-- Category Filter Tabs for Verified Internship Vault -->
-            <div class="project-filter-tabs flex-left-tabs">
-                <button class="filter-tab-btn ${activeInternshipFilter === 'all' ? 'active' : ''}" onclick="filterInternshipVault('all')">
-                    All ${internshipsData.length} Verified Internships
-                </button>
-                <button class="filter-tab-btn ${activeInternshipFilter === 'technical' ? 'active' : ''}" onclick="filterInternshipVault('technical')">
-                    Technical & Data Analytics (${internshipsData.filter(i => i.category === 'technical').length})
-                </button>
-                <button class="filter-tab-btn ${activeInternshipFilter === 'leadership' ? 'active' : ''}" onclick="filterInternshipVault('leadership')">
-                    Leadership & Ops (${internshipsData.filter(i => i.category === 'leadership').length})
-                </button>
-            </div>
-        </div>
-
-        <!-- 12-INTERNSHIP VERIFIED CREDENTIAL TIMELINE (CLASSIC CENTER LINE DESIGN) -->
+function renderTimelineItems(items) {
+    if (!items || !items.length) return "";
+    return `
         <div class="timeline-wrapper">
             <div class="timeline-line"></div>
             ${items.map((item, index) => `
                 <div class="timeline-item ${index % 2 === 0 ? 'timeline-left' : 'timeline-right'} reveal-on-scroll is-visible">
                     <div class="timeline-node" style="background: rgba(10, 16, 28, 0.95); color: ${item.color}; border: 2px solid ${item.color}; box-shadow: 0 0 15px ${item.color}60;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${item.color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            ${item.category === 'technical' 
-                                ? '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>' 
-                                : '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'}
+                            ${item.experienceType === 'job'
+                                ? '<rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'
+                                : item.category === 'technical'
+                                    ? '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>'
+                                    : '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'}
                         </svg>
                     </div>
 
@@ -664,6 +630,89 @@ function renderJourney() {
                 </div>
             `).join("")}
         </div>
+    `;
+}
+
+/**
+ * Render Journey & 18 Verified Jobs + Internships Credential Vault Section
+ */
+function renderJourney() {
+    const journeyContainer = getElement("journey-container");
+    if (!journeyContainer || typeof internshipsData === "undefined") return;
+
+    const allJobs = internshipsData.filter(i => i.experienceType === "job");
+    const allInternships = internshipsData.filter(i => i.experienceType !== "job");
+    const techCount = internshipsData.filter(i => i.category === "technical").length;
+    const leadCount = internshipsData.filter(i => i.category === "leadership").length;
+
+    let contentHTML = "";
+    if (activeInternshipFilter === "all") {
+        contentHTML = `
+            <div class="vault-subsection-header" style="--subsection-accent: #10B981;">
+                <h3 class="vault-subsection-title">💼 VERIFIED JOBS & LEADERSHIP ROLES</h3>
+                <span class="vault-subsection-count" style="color: #10B981; background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.35);">
+                    ${allJobs.length} VERIFIED JOBS
+                </span>
+            </div>
+            ${renderTimelineItems(allJobs)}
+
+            <div class="vault-subsection-header" style="--subsection-accent: #EC4899;">
+                <h3 class="vault-subsection-title">🎓 VERIFIED INDUSTRY INTERNSHIPS</h3>
+                <span class="vault-subsection-count">
+                    ${allInternships.length} VERIFIED INTERNSHIPS
+                </span>
+            </div>
+            ${renderTimelineItems(allInternships)}
+        `;
+    } else {
+        let items = internshipsData;
+        if (activeInternshipFilter === "job") {
+            items = allJobs;
+        } else if (activeInternshipFilter === "internship") {
+            items = allInternships;
+        } else if (activeInternshipFilter === "technical") {
+            items = internshipsData.filter(i => i.category === "technical");
+        } else if (activeInternshipFilter === "leadership") {
+            items = internshipsData.filter(i => i.category === "leadership");
+        }
+        contentHTML = renderTimelineItems(items);
+    }
+
+    journeyContainer.innerHTML = `
+        <div class="pec-section-header planet-section-arrive">
+            <div class="planet-header-row">
+                <div class="planet-sphere" style="--planet-color: #EC4899; --planet-secondary: #831843; --planet-glow: rgba(236, 72, 153, 0.4)">
+                    <div class="planet-sphere-inner"></div>
+                    <div class="planet-ring-orbit"></div>
+                </div>
+                <div class="planet-title-group">
+                    <h2 class="pec-section-title planet-name" style="--planet-color: #EC4899">CHRONETHIS</h2>
+                    <span class="planet-section-label">JOURNEY · THE VERIFIED CREDENTIAL VAULT</span>
+                </div>
+            </div>
+            <span class="pec-subtitle planet-tagline">${internshipsData.length} VERIFIED EXPERIENCES (${allJobs.length} JOBS + ${allInternships.length} INTERNSHIPS) WITH CRYPTOGRAPHIC HASH & VERIFIED RECORDS</span>
+            
+            <!-- Category Filter Tabs for Verified Jobs & Internship Vault -->
+            <div class="project-filter-tabs flex-left-tabs">
+                <button class="filter-tab-btn ${activeInternshipFilter === 'all' ? 'active' : ''}" onclick="filterInternshipVault('all')">
+                    All ${internshipsData.length} Verified (${allInternships.length} Internships + ${allJobs.length} Jobs)
+                </button>
+                <button class="filter-tab-btn ${activeInternshipFilter === 'job' ? 'active' : ''}" onclick="filterInternshipVault('job')">
+                    Jobs (${allJobs.length})
+                </button>
+                <button class="filter-tab-btn ${activeInternshipFilter === 'internship' ? 'active' : ''}" onclick="filterInternshipVault('internship')">
+                    Internships (${allInternships.length})
+                </button>
+                <button class="filter-tab-btn ${activeInternshipFilter === 'technical' ? 'active' : ''}" onclick="filterInternshipVault('technical')">
+                    Technical & Data Analytics (${techCount})
+                </button>
+                <button class="filter-tab-btn ${activeInternshipFilter === 'leadership' ? 'active' : ''}" onclick="filterInternshipVault('leadership')">
+                    Leadership & Ops (${leadCount})
+                </button>
+            </div>
+        </div>
+
+        ${contentHTML}
     `;
 }
 

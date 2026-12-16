@@ -1402,6 +1402,45 @@ textarea.form-control-glowing {
 /* =====================================================
    9. JOURNEY TIMELINE
 ===================================================== */
+.vault-subsection-header {
+    max-width: 900px;
+    margin: 2rem auto 0.75rem;
+    padding: 0.85rem 1.25rem;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 4px solid var(--subsection-accent, #EC4899);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    backdrop-filter: blur(12px);
+}
+
+.vault-subsection-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+}
+
+.vault-subsection-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.3rem 0.85rem;
+    border-radius: 9999px;
+    color: var(--subsection-accent, #EC4899);
+    background: rgba(236, 72, 153, 0.14);
+    border: 1px solid rgba(236, 72, 153, 0.35);
+}
+
 .timeline-wrapper {
     position: relative;
     max-width: 900px;

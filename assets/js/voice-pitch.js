@@ -8,7 +8,7 @@ class AIVoicePitchEngine {
         this.isPlaying = false;
         this.synth = window.speechSynthesis || null;
         this.utterance = null;
-        this.pitchText = "Greetings! Welcome to the digital universe of Rashil Kumar Suresh Kumar — an elite Full Stack and Artificial Intelligence Engineer from Panimalar Engineering College. Rashil stands in a tier of his own: featuring 12 verified engineering and leadership internships, an extraordinary 100 percent attendance record, and a strong 7.7 B Tech GPA. From building Gemini AI RAG architectures and OWASP security tested systems, to crafting immersive 3D web experiences, Rashil delivers production excellence with passion, speed, and precision. Candidate talent of this caliber is truly rare. Explore his work, and let's hire Rashil today!";
+        this.pitchText = "Greetings! Welcome to the digital universe of Rashil Kumar Suresh Kumar — an elite Full Stack and Artificial Intelligence Engineer from Panimalar Engineering College. Rashil stands in a tier of his own: featuring 18 verified experiences including 16 engineering and leadership internships plus 2 management jobs, an extraordinary 100 percent attendance record, and a strong 7.7 B Tech GPA. From building Gemini AI RAG architectures and OWASP security tested systems, to crafting immersive 3D web experiences, Rashil delivers production excellence with passion, speed, and precision. Candidate talent of this caliber is truly rare. Explore his work, and let's hire Rashil today!";
     }
 
     togglePitch() {
@@ -29,10 +29,12 @@ class AIVoicePitchEngine {
             // Cancel any pending speech synthesis
             this.synth.cancel();
 
-            const internshipCount = typeof internshipsData !== "undefined" ? internshipsData.length : 17;
+            const totalExperiences = typeof internshipsData !== "undefined" ? internshipsData.length : 18;
+            const jobCount = typeof internshipsData !== "undefined" ? internshipsData.filter(i => i.experienceType === "job").length : 2;
+            const internshipCount = totalExperiences - jobCount;
             const projectCount = typeof projectsData !== "undefined" ? projectsData.length : 10;
 
-            const pitchText = `Hello, and welcome to RASHIL.AI! I am Rashil Kumar Suresh Kumar, a 20-year-old Artificial Intelligence and Full Stack Engineer studying at Panimalar Engineering College. What drives me every day is building high-impact technology that actually solves real-world problems. Over the course of ${internshipCount} verified internships, ${projectCount} major production systems, and a 100 percent academic attendance record with a 7.7 CGPA, I have engineered Gemini 2.5 API vector search engines, computer vision drone algorithms, and secure OWASP web applications. Whether it is leading cross-functional teams, optimizing complex data pipelines, or designing immersive 3D digital platforms, I bring relentless discipline, speed, and production quality to everything I touch. Thank you for visiting my portfolio, and I look forward to bringing this same energy, innovation, and engineering leadership to your team today!`;
+            const pitchText = `Hello, and welcome to RASHIL.AI! I am Rashil Kumar Suresh Kumar, a 20-year-old Artificial Intelligence and Full Stack Engineer studying at Panimalar Engineering College. What drives me every day is building high-impact technology that actually solves real-world problems. Over the course of ${totalExperiences} verified experiences — ${internshipCount} internships and ${jobCount} leadership jobs — alongside ${projectCount} major production systems and a 100 percent academic attendance record with a 7.7 CGPA, I have engineered Gemini 2.5 API vector search engines, computer vision drone algorithms, and secure OWASP web applications. Whether it is leading cross-functional teams, optimizing complex data pipelines, or designing immersive 3D digital platforms, I bring relentless discipline, speed, and production quality to everything I touch. Thank you for visiting my portfolio, and I look forward to bringing this same energy, innovation, and engineering leadership to your team today!`;
 
             this.utterance = new SpeechSynthesisUtterance(pitchText);
             this.utterance.rate = 0.98; // Natural, conversational human pacing

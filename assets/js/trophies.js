@@ -14,7 +14,7 @@ class DeveloperTrophyEngine {
             { id: "t-02", title: "Executive Pitch Listener", desc: "Listened to the 30s AI Audio Briefing", xp: 500, icon: "🔊" },
             { id: "t-03", title: "Starlight Explorer", desc: "Launched Interactive 3D Solar System Mode", xp: 750, icon: "🪐" },
             { id: "t-04", title: "AI Recruiter Evaluator", desc: "Interacted with the AI Hiring Assistant", xp: 500, icon: "🤖" },
-            { id: "t-05", title: "Credential Vault Auditor", desc: "Inspected the Verified 12-Internship Vault", xp: 500, icon: "🛡️" },
+            { id: "t-05", title: "Credential Vault Auditor", desc: "Inspected the Verified 18-Role Jobs & Internships Vault", xp: 500, icon: "🛡️" },
             { id: "t-06", title: "Direct Outreach Protocol", desc: "Submitted an Email Inquiry to Rashil", xp: 750, icon: "⚡" }
         ];
 
